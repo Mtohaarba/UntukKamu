@@ -430,7 +430,7 @@ input[type="range"]::-moz-range-thumb {
    MODAL, DIALOG, TOAST
    ============================================================ */
 .modal {
-    position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center;
+    position: fixed; inset: 0; z-index: 220; display: flex; align-items: center; justify-content: center;
     background: rgba(24, 24, 27, .62); padding: var(--s4); opacity: 0; transition: opacity 200ms steps(4);
 }
 .modal.is-open { opacity: 1; }
@@ -476,7 +476,7 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; accent-
 .inbox-item { border: 1px solid var(--line); background: var(--paper); padding: var(--s2) var(--s3); font-size: 20px; }
 .inbox-item small { display: block; color: var(--ink-3); font-family: var(--font-display); font-size: 8px; margin-top: 4px; }
 
-.toasts { position: fixed; left: 50%; bottom: calc(var(--s5) + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 140; display: flex; flex-direction: column; align-items: center; gap: var(--s2); width: min(92vw, 460px); pointer-events: none; }
+.toasts { position: fixed; left: 50%; bottom: calc(var(--s5) + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 240; display: flex; flex-direction: column; align-items: center; gap: var(--s2); width: min(92vw, 460px); pointer-events: none; }
 .toast {
     display: inline-flex; align-items: center; gap: var(--s2); max-width: 100%;
     background: var(--ink); color: var(--cream); border: 1px solid var(--cream); box-shadow: var(--shadow-4);
@@ -537,6 +537,19 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; accent-
 #formRpg { background: linear-gradient(#A9C0FF, #FFF4C8 60%); }
 .gf-bug { position: absolute; width: 96px; height: 44px; display: flex; align-items: center; justify-content: center; background: #FBF7EE; border: 2px solid #18181B; box-shadow: 4px 4px 0 #18181B; font-family: var(--font-display); font-size: 10px; }
 .jump-over { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: min(86vw, 340px); background: #FBF7EE; border: 2px solid #18181B; box-shadow: 6px 6px 0 #18181B; padding: 24px; text-align: center; display: flex; flex-direction: column; gap: 14px; font-size: 24px; }
+
+/* ===== UNDANGAN ===== */
+.flower { position: absolute; z-index: 2; background: none; border: 0; padding: 6px; cursor: pointer; }
+.flower canvas { display: block; image-rendering: pixelated; }
+.flower:active { transform: rotate(8deg); }
+.invite-box { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.invite-box[hidden], .dev-form[hidden], .dev-link, .is-code .start-btn, .is-code .start-hint { display: none; }
+.invite-box input { text-align: center; text-transform: uppercase; letter-spacing: 3px; max-width: 260px; }
+.dev-form { position: fixed; inset: 0; z-index: 210; overflow-y: auto; background: #EDE6FF; color: #18181B; padding: 24px 16px 48px; }
+.dev-wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.dev-card { background: #FBF7EE; border: 2px solid #18181B; box-shadow: 4px 4px 0 #18181B; padding: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 20px; }
+.dev-card strong { font-family: var(--font-display); font-size: 12px; line-height: 1.6; }
+.dev-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* ===== PEMBUAT KARAKTER ===== */
 .cc-preview { position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; background: #E4EAFF; border: 1px solid var(--ink); margin: 12px 0; padding: 8px; }
@@ -653,11 +666,15 @@ html.pet-hover, html.pet-hover body, html.pet-hover body * { cursor: pointer !im
 </head>
 <body>
 
+<!-- ISI URL FIREBASE REALTIME DATABASE DI SINI supaya progres nyambung antar HP.
+     Contoh: 'https://nama-proyek-default-rtdb.asia-southeast1.firebasedatabase.app' -->
+<script id="tb-sync">window.TB_DB_URL = 'https://tulip-64cb7-default-rtdb.asia-southeast1.firebasedatabase.app/';</script>
+
 <!-- ===== DATA HADIAH: lagu + pengaturan. Diisi ulang saat "Unduh File Hadiah". ===== -->
 <script id="gift-data" type="application/json">{
   "rev": 0,
   "config": {
-    "recipient": "JAAJAH",
+    "recipient": "Zahrow",
     "sender": "",
     "lang": "id",
     "letterEnc": "WyJIYWkuIEthbGF1IGthbXUgYmlzYSBtZW1iYWNhIGluaSwgYXJ0aW55YSBrYW11IHN1ZGFoIG1lbmplbGFqYWggc2VsdXJ1aCBkdW5pYSBrZWNpbCBpbmksIGRhbiBpdHUgbWVtYnVhdGt1IHNlbmFuZyBzZWthbGkuIiwgIkFrdSB0aWRhayB0ZXJsYWx1IHBhbmRhaSBtZW5ndW5na2Fwa2FuIHNlc3VhdHUgc2VjYXJhIGxhbmdzdW5nLCBqYWRpIGt1YnVhdCBzYWphIHRlbXBhdCBpbmk6IGFkYSBsYWd1IHlhbmcgbWVtYnVhdGt1IHRlcmluZ2F0IHBhZGFtdSwgZ2FtZSBrZWNpbCB1bnR1ayBtZW1idWF0bXUgdGVyc2VueXVtLCBkYW4ga3VjaW5nIHBpa3NlbCB5YW5nIHR1Z2FzbnlhIG1lbmVtYW5pbXUuIiwgIlNlYmVuYXJueWEgcGVzYW5ueWEgc2VkZXJoYW5hLiBEaSBhbnRhcmEgYmFueWFrIG9yYW5nIHlhbmcgcGVybmFoIGt1dGVtdWksIGthbXUgYWRhbGFoIHNhdHUtc2F0dW55YSB5YW5nIG1lbWJ1YXRrdSBpbmdpbiBwdWxhbmcgbGViaWggY2VwYXQsIGRhbiBoYXJpIHRlcmFzYSBrdXJhbmcgbGVuZ2thcCBrYWxhdSBiZWx1bSBuZ29icm9sIGRlbmdhbm11LiIsICJJbnRpbnlhIGhhbnlhIHNhdHU6IGFrdSBzdWthIGthbXUuIEthbXUgdGlkYWsgaGFydXMgbWVuamF3YWIgc2VrYXJhbmcsIGRhbiB0aWRhayBoYXJ1cyBtZW5qYXdhYiBhcGEgcHVuIGppa2Ega2FtdSBiZWx1bSBzaWFwLiBUdWxpcCBpbmkgYWthbiB0ZXRhcCBhZGEgZGkgc2luaSwgc2FtYSBzZXBlcnRpIHBlcmFzYWFua3UgcGFkYW11LiJd",
@@ -696,8 +713,8 @@ html.pet-hover, html.pet-hover body, html.pet-hover body * { cursor: pointer !im
   <div class="start-dots" aria-hidden="true"></div>
   <div class="start-inner">
     <p class="start-eyebrow"><canvas class="sprite" data-sprite="heart" data-scale="2"></canvas> <span data-i18n="brand.name">TULIP BYTE</span></p>
-    <h1 class="start-title" data-i18n="start.title" data-i18n-name>Welcome to your home, MIMI</h1>
-    <p class="start-text" data-i18n="start.text">Klik bunga tulipnya buat masuk dan liat apa di dalam nya</p>
+    <h1 class="start-title" data-i18n="start.title" data-i18n-name>Welcome To Your Home,zahrow</h1>
+    <p class="start-text" data-i18n="start.text"> Klik bunga tulipnya untuk mulai.</p>
     <button class="start-btn" id="startBtn" type="button" aria-label="Mulai">
       <canvas id="startTulip" class="pixel"></canvas>
     </button>
@@ -781,7 +798,7 @@ html.pet-hover, html.pet-hover body, html.pet-hover body * { cursor: pointer !im
     </div>
     <div class="nav-drawer" id="navDrawer" hidden>
       <a href="#home" data-scroll data-i18n="nav.home">Beranda</a>
-      <a href="#jukebox" data-scroll data-i18n="nav.jukebox">MIbox</a>
+      <a href="#jukebox" data-scroll data-i18n="nav.jukebox">Jukebox</a>
       <a href="#quests" data-scroll data-i18n="nav.quests">Misi</a>
       <a href="#letter" data-scroll data-i18n="nav.letter">Surat</a>
       <button type="button" id="drawerExit" data-i18n="nav.exit">Kembali ke halaman awal</button>
@@ -794,7 +811,7 @@ html.pet-hover, html.pet-hover body, html.pet-hover body * { cursor: pointer !im
     <section class="hero" id="home">
       <div class="wrap grid12 hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero.eyebrow" data-i18n-name>dunia kecil · dibuat khusus untuk JAAJAH</span></p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero.eyebrow" data-i18n-name>dunia kecil · dibuat khusus untuk zahrow</span></p>
           <h1 class="h1" id="heroTitle" data-i18n="hero.title">Sebuah dunia kecil, cuma untukmu.</h1>
           <p class="lead" data-i18n="hero.lead">Di sini ada lagu, game piksel, dan sebuah surat yang masih tersegel. Kumpulkan hati, selesaikan misi, dan biarkan ceritanya terbuka pelan-pelan.</p>
           <div class="hero-actions">
@@ -813,9 +830,9 @@ html.pet-hover, html.pet-hover body, html.pet-hover body * { cursor: pointer !im
           <div class="mascot-frame heart-target" id="mascotFrame" data-heart="mascot" data-plat="mascot">
             <div class="mascot-sky" aria-hidden="true"></div>
             <canvas id="mascotCanvas" class="pixel" width="240" height="240" role="img" aria-label="Tuli si maskot tulip"></canvas>
-            <span class="mascot-tag">MIMI</span>
+            <span class="mascot-tag">TULI</span>
           </div>
-          <p class="mascot-caption" data-i18n="hero.mascot">Ini MIMI. Dia yang jaga rumah ini.</p>
+          <p class="mascot-caption" data-i18n="hero.mascot">Ini Tuli. Dia yang jaga rumah ini.</p>
         </div>
       </div>
     </section>
@@ -843,7 +860,7 @@ html.pet-hover, html.pet-hover body, html.pet-hover body * { cursor: pointer !im
           <article class="card heart-target" data-heart="card3" data-plat="card3">
             <div class="card-icon card-icon-yellow"><canvas class="sprite" data-sprite="envelope" data-scale="3"></canvas></div>
             <h3 class="h3" data-i18n="feat.3.title">Surat Rahasia</h3>
-            <p data-i18n="feat.3.text">Sebuah surat tersegel rapat. Isinya hanya untuk Kamu, dan baru bisa dibaca setelah semua misi selesai.</p>
+            <p data-i18n="feat.3.text">Sebuah surat tersegel rapat. Isinya hanya untuk satu orang, dan baru bisa dibaca setelah semua misi selesai.</p>
             <button class="link-btn" type="button" data-goto="#letter"><span data-i18n="feat.3.cta">Intip Suratnya</span><canvas class="sprite" data-sprite="arrowRight" data-scale="1"></canvas></button>
           </article>
         </div>
@@ -959,7 +976,7 @@ html.pet-hover, html.pet-hover body, html.pet-hover body * { cursor: pointer !im
             <div class="mail-icon"><canvas class="sprite" data-sprite="send" data-scale="3" data-variant="white"></canvas></div>
             <div>
               <h2 class="h2" data-i18n="mail.title">Pesan Balasan</h2>
-              <p class="sec-sub" data-i18n="mail.text">Punya sesuatu yang ingin kamu sampaikan? Tulis di sini, lalu kirim ke seseorang yang membuat ini [AHOT].</p>
+              <p class="sec-sub" data-i18n="mail.text">Punya sesuatu yang ingin kamu sampaikan? Tulis di sini, lalu kirim ke pembuat rumah kecil ini.</p>
             </div>
           </div>
           <form class="mail-form" id="mailForm" novalidate>
@@ -983,7 +1000,7 @@ html.pet-hover, html.pet-hover body, html.pet-hover body * { cursor: pointer !im
         <canvas class="sprite" data-sprite="tulip" data-scale="1"></canvas>
         <span data-i18n="footer.studio">Studio game kecil yang hangat</span>
       </div>
-      <p class="footer-made"><canvas class="sprite" data-sprite="heart" data-scale="1"></canvas> <span data-i18n="footer.made">Dibuat dengan hati untuk</span> <strong id="footerName">Zahro</strong></p>
+      <p class="footer-made"><canvas class="sprite" data-sprite="heart" data-scale="1"></canvas> <span data-i18n="footer.made">Dibuat dengan hati untuk</span> <strong id="footerName">Zahrow</strong></p>
       <p class="footer-meta"><span>© <span id="footerYear">2026</span> Tulip Byte</span><button class="dev-link" id="devBtn" type="button"><canvas class="sprite" data-sprite="gear" data-scale="2"></canvas><span data-i18n="dev.enter">Pengaturan</span></button></p>
     </div>
   </footer>
@@ -4970,7 +4987,7 @@ html.pet-hover, html.pet-hover body, html.pet-hover body * { cursor: pointer !im
     }
     function bindStart() {
         const btn = document.getElementById('startBtn');
-        if (btn) btn.addEventListener('click', startApp);
+        if (btn) btn.addEventListener('click', function () { if (TB.invite) TB.invite.gate(startApp); else startApp(); });
     }
 
     /* ---------------- navigasi ---------------- */
@@ -5484,7 +5501,7 @@ html.pet-hover, html.pet-hover body, html.pet-hover body * { cursor: pointer !im
 
 
 /* ===== 55-character.js ===== */
-(function () {
+(window.TB.uiHooks = window.TB.uiHooks || []).push(function () {
     'use strict';
     const TB = window.TB;
     const U = TB.util;
@@ -5657,7 +5674,309 @@ html.pet-hover, html.pet-hover body, html.pet-hover body * { cursor: pointer !im
     const cap = document.querySelector('.mascot-caption');
     if (cap) cap.parentNode.insertBefore(U.el('button', { type: 'button', class: 'btn btn-secondary btn-sm', onclick: open }, 'Ubah karakter'), cap.nextSibling);
     apply(TB.ls.get(KEY, null));
-})();
+});
+
+/* ===== 56-invite.js — kode undangan & progres bersama ===== */
+(window.TB.uiHooks = window.TB.uiHooks || []).push(function () {
+    'use strict';
+    const TB = window.TB;
+    const U = TB.util;
+    const SESSION = 'tulip-byte.session.v1', CODES = 'tulip-byte.dev.codes', BEST = 'tulip-byte.jumpbest';
+    const SHARED = ['recipient', 'sender', 'lang', 'letterEnc', 'letterIsSample', 'unlock', 'unlockHearts', 'since', 'wa'];
+    const db = String(window.TB_DB_URL || '').replace(/\/+$/, '');
+    let session = TB.ls.get(SESSION, null);
+    let busy = false, soon = 0, warned = false, onStart = null;
+
+    /* ---------- penyimpanan room: Firebase, atau lokal kalau URL kosong ---------- */
+    async function call(method, code, body) {
+        if (!db) {
+            const k = 'tulip-byte.room.' + code;
+            if (method === 'GET') return TB.ls.get(k, null);
+            if (method === 'DELETE') { TB.ls.del(k); return null; }
+            const next = Object.assign(TB.ls.get(k, null) || {}, body);
+            TB.ls.set(k, next);
+            return next;
+        }
+        const res = await fetch(db + '/rooms/' + code + '.json', { method: method, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+    }
+    function blank() {
+        const p = { v: 1, hearts: 0, missions: {}, letterOpened: false, petted: 0 };
+        TB.MISSIONS.forEach(function (m) { p.missions[m.id] = { n: 0, keys: {}, done: false }; });
+        return p;
+    }
+    /** Gabungkan dua progres: apa pun yang sudah didapat salah satu tidak hilang. */
+    function merge(a, b) {
+        a = a || {}; b = b || {};
+        const out = blank();
+        let total = 0;
+        TB.MISSIONS.forEach(function (m) {
+            const x = (a.missions || {})[m.id] || {}, y = (b.missions || {})[m.id] || {};
+            const keys = Object.assign({}, x.keys, y.keys);
+            const n = Object.keys(keys).length;
+            total += n;
+            out.missions[m.id] = { n: n, keys: keys, done: !!(x.done || y.done || n >= TB.progress.goal(m.id)) };
+        });
+        out.hearts = Math.max(a.hearts || 0, b.hearts || 0, total);
+        out.letterOpened = !!(a.letterOpened || b.letterOpened);
+        out.petted = Math.max(a.petted || 0, b.petted || 0);
+        if (a.unlockedSeen || b.unlockedSeen) out.unlockedSeen = true;
+        return out;
+    }
+    function sig(p) {
+        const q = merge(p, null);
+        return JSON.stringify([q.hearts, q.letterOpened, q.petted, TB.MISSIONS.map(function (m) { return Object.keys(q.missions[m.id].keys).sort(); })]);
+    }
+    function setLocal(p, best) {
+        const cur = TB.progress.get();
+        delete cur.unlockedSeen;
+        Object.assign(cur, p);
+        TB.progress.save();
+        TB.ls.set(BEST, best || 0);
+        TB.progress.emit(true);
+    }
+    function sharedConfig() {
+        const out = {};
+        SHARED.forEach(function (k) { out[k] = TB.lib.library.config[k]; });
+        return out;
+    }
+    const rawSave = TB.lib.save;
+    function applyConfig(conf) {
+        if (!conf) return;
+        const c = TB.lib.library.config;
+        const changed = SHARED.filter(function (k) { return conf[k] !== undefined && conf[k] !== c[k]; });
+        if (!changed.length) return;
+        changed.forEach(function (k) { c[k] = conf[k]; });
+        rawSave();
+        TB.ui.setLang(c.lang);
+        TB.ui.renderAll();
+    }
+
+    /* ---------- sinkron ---------- */
+    async function sync() {
+        if (!session || busy || !TB.state.started) return;
+        busy = true;
+        const mine = session;
+        try {
+            const room = await call('GET', mine.code);
+            if (mine !== session) return;
+            if (!room) { TB.toast('Kode undangan ini sudah dihapus.', 'warn'); leave(); TB.ui.exitToStart(); return; }
+            const best = Math.max(room.best || 0, TB.ls.get(BEST, 0) || 0);
+            if ((room.epoch || 0) > mine.epoch) {           // progres direset developer
+                mine.epoch = room.epoch;
+                TB.ls.set(SESSION, mine);
+                setLocal(merge(room.progress, null), room.best);
+            } else {
+                const all = merge(TB.progress.get(), room.progress);
+                if (sig(all) !== sig(TB.progress.get()) || best !== (TB.ls.get(BEST, 0) || 0)) setLocal(all, best);
+                if (sig(all) !== sig(room.progress) || best !== (room.best || 0)) await call('PATCH', mine.code, { progress: all, best: best });
+            }
+            applyConfig(room.config);
+            warned = false;
+        } catch (e) {
+            if (!warned) { warned = true; TB.toast('Belum bisa sinkron, cek internet.', 'warn'); }
+        } finally { busy = false; }
+    }
+    function syncSoon() { clearTimeout(soon); soon = setTimeout(sync, 800); }
+
+    function join(code, role, room) {
+        session = { code: code, role: role, epoch: room.epoch || 0 };
+        TB.ls.set(SESSION, session);
+        setLocal(merge(room.progress, null), room.best);
+        applyConfig(room.config);
+        label();
+    }
+    function leave() {
+        session = null;
+        TB.ls.del(SESSION);
+        setLocal(blank(), 0);
+        label();
+    }
+    const clean = function (v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+    const pretty = function (c) { return c.slice(0, 4) + '-' + c.slice(4); };
+    function newCode() {
+        const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+        return Array.from(window.crypto.getRandomValues(new Uint32Array(8)), function (n) { return abc[n % abc.length]; }).join('');
+    }
+    function btn(text, fn, kind) { return U.el('button', { type: 'button', class: 'btn btn-sm ' + (kind || 'btn-ghost'), onclick: fn }, text); }
+
+    /* ---------- form orang yang diundang (di layar pembuka) ---------- */
+    const start = document.getElementById('start');
+    const inner = start.querySelector('.start-inner');
+    const input = U.el('input', { class: 'text-input', type: 'text', maxlength: '9', placeholder: 'XXXX-XXXX', autocomplete: 'off', 'aria-label': 'Kode undangan' });
+    const err = U.el('p', { class: 'field-error', 'aria-live': 'polite' });
+    async function submit() {
+        const code = clean(input.value);
+        if (code.length !== 8) { err.textContent = 'Kode harus 8 karakter.'; return; }
+        err.textContent = 'Mengecek...';
+        try {
+            const room = await call('GET', code);
+            if (!room) { err.textContent = 'Kode tidak ditemukan.'; return; }
+            join(code, 'guest', room);
+            box.hidden = true;
+            err.textContent = '';
+            onStart();
+            syncSoon();
+        } catch (e) { err.textContent = 'Tidak bisa terhubung. Cek internet.'; }
+    }
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+    const box = U.el('div', { class: 'invite-box' }, U.el('strong', { text: 'Masukkan kode undangan' }), input, btn('Masuk', submit, 'btn-primary'), err);
+    box.hidden = true;
+    const info = U.el('div', { class: 'invite-box' });
+    inner.appendChild(box);
+    inner.appendChild(info);
+    function label() {
+        info.innerHTML = '';
+        inner.classList.remove('is-code');
+        if (session) info.appendChild(btn('Ganti kode (' + pretty(session.code) + ')', function () { leave(); }));
+    }
+    function gate(go) {
+        onStart = go;
+        if (session) { go(); syncSoon(); return; }
+        box.hidden = false;
+        inner.classList.add('is-code');
+        input.value = '';
+        input.focus();
+    }
+
+    /* ---------- bunga-bunga: hanya yang ungu (kanan atas) yang jalan pintas ---------- */
+    let taps = 0, tapTimer = 0;
+    const base = TB.SPRITES.tulip.rows;
+    function flower(name, color, light, pos) {
+        TB.PALETTE[name.charAt(0)] = color;
+        TB.PALETTE[name.charAt(1)] = light;
+        TB.setSprite('flower' + name, base.map(function (r) { return r.replace(/p/g, name.charAt(0)).replace(/P/g, name.charAt(1)); }));
+        const cv = U.el('canvas', { width: '33', height: '48' });
+        TB.drawSprite(cv.getContext('2d'), 'flower' + name, 0, 0, 3);
+        const el = U.el('button', { type: 'button', class: 'flower', style: pos, 'aria-label': 'Bunga' }, cv);
+        start.appendChild(el);
+        return el;
+    }
+    flower('rR', '#EF4444', '#FCA5A5', 'left:14px;top:14px');
+    const secret = flower('vV', '#8B5CF6', '#C4B5FD', 'right:14px;top:14px');
+    flower('yY', '#F5A524', '#FFD43B', 'left:18px;bottom:18px');
+    flower('uU', '#2B5CFD', '#A9C0FF', 'right:18px;bottom:18px');
+    flower('hH', '#F97316', '#FDBA74', 'left:6px;top:46%');
+    flower('jJ', '#14B8A6', '#99F6E4', 'right:6px;top:58%');
+    secret.addEventListener('click', function () {
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(function () { taps = 0; }, 1500);
+        if (++taps < 5) return;
+        taps = 0;
+        openDev();
+    });
+
+    /* ---------- form developer ---------- */
+    const panel = U.el('section', { class: 'dev-form' });
+    panel.hidden = true;
+    document.body.appendChild(panel);
+    const myCodes = function () { return TB.ls.get(CODES, []) || []; };
+    function closeDev() { panel.hidden = true; TB.dev.setDev(false); }
+    async function openDev() {
+        if (!(await TB.dev.unlock())) return;
+        panel.hidden = false;
+        render();
+    }
+    function render() {
+        const name = U.el('input', { class: 'text-input', type: 'text', maxlength: '30', placeholder: 'Nama yang diundang' });
+        const old = U.el('input', { class: 'text-input', type: 'text', maxlength: '9', placeholder: 'XXXX-XXXX' });
+        const list = U.el('div', { class: 'dev-wrap' });
+        const add = function (code, who) {
+            TB.ls.set(CODES, myCodes().filter(function (x) { return x.code !== code; }).concat([{ code: code, name: who }]));
+            render();
+        };
+        const fail = function () { TB.toast('Gagal terhubung ke database.', 'warn'); };
+        const wrap = U.el('div', { class: 'dev-wrap' },
+            U.el('div', { class: 'dev-card' }, U.el('strong', { text: 'Form Developer' }),
+                U.el('span', { text: db ? 'Online: progres nyambung antar HP.' : 'Mode lokal: kode hanya jalan di browser ini. Isi TB_DB_URL di file supaya online.' }),
+                U.el('div', { class: 'dev-row' },
+                    btn('Atur isi web & PIN', function () { TB.dev.openSettings(); }, 'btn-secondary'),
+                    btn('Keluar', closeDev))),
+            U.el('div', { class: 'dev-card' }, U.el('strong', { text: 'Bikin undangan' }), name,
+                btn('Buat kode', async function () {
+                    const code = newCode(), who = name.value.trim() || 'Tamu';
+                    try {
+                        await call('PATCH', code, { name: who, epoch: 0, best: 0, progress: blank(), config: sharedConfig() });
+                        add(code, who);
+                    } catch (e) { fail(); }
+                }, 'btn-primary')),
+            list,
+            U.el('div', { class: 'dev-card' }, U.el('strong', { text: 'Sudah punya kode?' }), old,
+                btn('Tambahkan', async function () {
+                    const code = clean(old.value);
+                    try {
+                        const room = code.length === 8 && await call('GET', code);
+                        if (room) add(code, room.name || 'Tamu'); else TB.toast('Kode tidak ditemukan.', 'warn');
+                    } catch (e) { fail(); }
+                })));
+        myCodes().forEach(function (item) {
+            const status = U.el('span', { text: 'Memuat progres...' });
+            call('GET', item.code).then(function (room) {
+                if (!room) { status.textContent = 'Kode tidak ada di database.'; return; }
+                const p = merge(room.progress, null);
+                const done = TB.MISSIONS.filter(function (m) { return p.missions[m.id].done; }).length;
+                status.textContent = 'Misi ' + done + '/' + TB.MISSIONS.length + ' | Hati ' + p.hearts + ' | Skor lompat ' + (room.best || 0);
+            }, function () { status.textContent = 'Gagal memuat.'; });
+            list.appendChild(U.el('div', { class: 'dev-card' },
+                U.el('strong', { text: item.name + '  ' + pretty(item.code) }), status,
+                U.el('div', { class: 'dev-row' },
+                    btn('Masuk', async function () {
+                        try {
+                            const room = await call('GET', item.code);
+                            if (!room) return;
+                            join(item.code, 'dev', room);
+                            closeDev();
+                            onStart = onStart || function () {};
+                            box.hidden = true;
+                            document.getElementById('startBtn').click();
+                        } catch (e) { fail(); }
+                    }, 'btn-primary'),
+                    btn('Salin', function () {
+                        if (navigator.clipboard) navigator.clipboard.writeText(pretty(item.code));
+                        TB.toast('Kode: ' + pretty(item.code));
+                    }),
+                    btn('Reset progres', function () {
+                        TB.confirm({ title: 'Reset progres ' + item.name + '?', text: '', ok: 'Reset', cancel: 'Batal', danger: true }).then(function (ok) {
+                            if (ok) call('PATCH', item.code, { epoch: Date.now(), best: 0, progress: blank() }).then(render, fail);
+                        });
+                    }),
+                    btn('Hapus', function () {
+                        TB.confirm({ title: 'Hapus kode ' + item.name + '?', text: '', ok: 'Hapus', cancel: 'Batal', danger: true }).then(function (ok) {
+                            if (!ok) return;
+                            call('DELETE', item.code).then(function () {
+                                TB.ls.set(CODES, myCodes().filter(function (x) { return x.code !== item.code; }));
+                                if (session && session.code === item.code) leave();
+                                render();
+                            }, fail);
+                        });
+                    }))));
+        });
+        panel.innerHTML = '';
+        panel.appendChild(wrap);
+    }
+
+    /* ---------- sambungan ke sistem yang sudah ada ---------- */
+    TB.lib.save = function () {
+        const done = rawSave();
+        // simpan dari form developer -> kirim ke semua undangannya
+        if (TB.state.dev) myCodes().forEach(function (x) { call('PATCH', x.code, { config: sharedConfig() }).catch(function () {}); });
+        return done;
+    };
+    const rawReset = TB.progress.reset;
+    TB.progress.reset = function () {
+        rawReset();
+        TB.ls.set(BEST, 0);
+        if (!session) return;
+        session.epoch = Date.now();
+        TB.ls.set(SESSION, session);
+        call('PATCH', session.code, { epoch: session.epoch, best: 0, progress: blank() }).catch(function () {});
+    };
+    TB.progress.onChange(syncSoon);
+    setInterval(function () { if (!document.hidden) sync(); }, 4000);
+    TB.invite = { gate: gate, sync: sync };
+    label();
+});
 
 /* ===== 60-dev.js ===== */
 /* ============================================================
@@ -5928,7 +6247,13 @@ html.pet-hover, html.pet-hover body, html.pet-hover body * { cursor: pointer !im
         if (btn) btn.addEventListener('click', enterDev);
     }
 
-    TB.dev = { init: init, enter: enterDev, openSettings: openSettings, setDev: setDev };
+    async function unlock() {
+        TB.audio.init();
+        if (Number(cfg().pin) && !(await askPin())) return false;
+        setDev(true);
+        return true;
+    }
+    TB.dev = { init: init, enter: enterDev, unlock: unlock, openSettings: openSettings, setDev: setDev };
 })();
 
 
